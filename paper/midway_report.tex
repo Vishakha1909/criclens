@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+
+\usepackage[review]{style/acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{microtype}
+
+\title{CricLens: Measuring Information Coverage in Multi-Source\\
+Cricket Commentary Summarization}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cricket commentary sources may describe the same events while contributing
+different tactical, technical, or contextual details.  CricLens asks whether
+combining independently produced commentary improves summary coverage without
+reducing faithfulness.  We report progress toward a provenance-aware aligned
+dataset and a controlled comparison of direct large language model
+summarization with an explicit information-unit selection pipeline.  A dataset
+audit uncovered unresolved commentary provenance and duplication hazards, so
+no second source has been scraped or fabricated.  We implemented deterministic
+delivery normalization, aligned a three-match engineering pilot with licensed
+structured match data, constructed over-level windows, and specified human
+coverage and claim-level faithfulness protocols.  The pilot establishes the
+data pipeline but not the multi-source hypothesis.  The remaining work depends
+on permission for an independent overlapping source; otherwise, the project
+will pivot to a narrower cricket-domain meta-evaluation of faithfulness.
+\end{abstract}
+
+\section{Introduction}
+
+Two commentary streams can agree that a batter hit a boundary while differing
+in what else they preserve: one may describe placement and timing, while the
+other explains a bowling plan or a change in field.  A fluent combined summary
+can still omit the unique detail or convert an interpretation into an
+unsupported fact.  This creates both a content-selection problem and a
+faithfulness problem.
+
+For an event window $w$, let $x_A^w$ and $x_B^w$ be passages from two
+independently produced sources.  The task is to generate a concise summary
+$y^w$ under a fixed length budget.  Human annotators construct a set of atomic
+information units $U^w$ and label each unit's relation to each source, type,
+salience, and factual status.  CricLens addresses three questions:
+
+\begin{enumerate}
+    \item What information is shared, source-specific, or conflicting?
+    \item Does explicit unit selection change coverage, redundancy, or
+    faithfulness relative to strong direct prompting?
+    \item Do reference-free automatic judgments agree with human labels in
+    this cricket domain?
+\end{enumerate}
+
+The contribution is not the first use of language models, cricket data, or
+atomic units.  It is a controlled, source-attributed study that first verifies
+whether the second source contributes information at all.  A negative result
+would still be useful: direct prompting may already be strong, or nominally
+different providers may contain little independent content.
+
+\section{Related Work}
+
+\paragraph{Sports and cricket.}
+\citet{yao-etal-2017-content} treat real-time sports-news construction from
+commentary as streaming extractive content selection.  CricLens instead uses
+short aligned windows, multiple sources, and abstractive summaries.
+\citet{gaur-etal-2024-data} evaluate language-model summaries of cricket
+scorecards for factual and sports-specific qualities.  Scorecards provide
+objective event data, whereas CricLens focuses on what written commentary adds
+through technique, tactics, conditions, context, and interpretation.
+
+\paragraph{Coverage and semantic units.}
+The Pyramid Method evaluates content using semantic content units
+\citep{nenkova-passonneau-2004-evaluating}.  RoSE develops an Atomic Content
+Unit protocol for more robust human evaluation \citep{liu-etal-2023-revisiting}.
+CricLens adapts these ideas by assigning source-presence and source-support
+labels to units derived from inputs rather than treating atomic units as a new
+general evaluation method.  The finding that some multi-document benchmarks
+can be covered by a single document \citep{wolhandler-etal-2022-multi}
+directly motivates measuring source complementarity before summarization.
+
+\paragraph{Faithfulness and meta-evaluation.}
+SummEval compares automatic metrics with expert and crowd judgments
+\citep{fabbri-etal-2021-summeval}.  SummaC uses segmented NLI for inconsistency
+detection \citep{laban-etal-2022-summac}; QAFactEval and QuestEval use
+question-answering signals \citep{fabbri-etal-2022-qafacteval,
+scialom-etal-2021-questeval}; and TRUE emphasizes example-level
+meta-evaluation \citep{honovich-etal-2022-true}.  LLM judges can be useful but
+have shown inconsistent human alignment and possible model-output bias
+\citep{fu-etal-2023-large,liu-etal-2023-geval}.  Moreover, factuality scores
+can depend on the claim decomposition itself \citep{wanner-etal-2024-closer}.
+We therefore preserve human atomic claims, evaluate the judge per class, and
+audit decomposition separately.
+
+\section{Data and Methods}
+
+\subsection{Dataset audit and provenance}
+
+Source A is the public Cricket-Ball-By-Ball-Commentary-Datasets repository
+\citep{bhowmick-commentary}.  Its workbooks contain delivery metadata and
+written commentary, but its README does not identify the original commentary
+publisher, collection route, or content permission.  The repository's
+Apache-2.0 file is therefore recorded separately from the unresolved rights in
+the embedded text.  We opened a public provenance question and requested
+academic-use information from a prospective second provider.  Raw commentary
+is excluded from version control and will not be redistributed while rights
+remain uncertain.
+
+The audit recursively records file hashes, rows, columns, missingness,
+duplicates, samples, and candidate alignment fields.  It distinguishes
+match-specific workbooks from tournament aggregates so duplicated aggregate
+rows cannot overweight matches.  Table~\ref{tab:audit} summarizes the usable
+match-file view.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Audit item & Count \\
+\midrule
+All XLSX workbooks & 159 \\
+Match-specific workbooks & 155 \\
+Tournament aggregate workbooks & 4 \\
+Match-file delivery rows & 40,332 \\
+Non-null commentary cells & 40,280 \\
+Missing commentary cells & 52 \\
+Distinct tournaments & 4 \\
+\bottomrule
+\end{tabular}
+\caption{Source-A audit. Aggregate workbooks are excluded from canonical row
+counts because they reproduce match-file records.}
+\label{tab:audit}
+\end{table}
+
+\subsection{Normalization and structured evidence}
+
+Display labels such as an over-and-ball decimal are not unique when wides or
+no-balls repeat a label.  We define the canonical event key as
+\[
+(\text{match},\text{innings},\text{delivery label},\text{occurrence}).
+\]
+The occurrence index preserves source order and prevents legal extras from
+collapsing.  Three engineering matches are compared with Cricsheet's structured
+JSON \citep{cricsheet}.  For each matched event, the pipeline compares total
+runs, batter runs, wides, no-balls, and wickets without silently correcting
+disagreement.  Exactly aligned events are then grouped into one-over windows.
+These finals exercise T20, IPL, and ODI-shaped inputs; they are not the final
+experimental sample.
+
+\subsection{Human information units}
+
+Annotators first accept, partially accept, reject, or mark an alignment
+uncertain.  For accepted windows, they write minimal source-neutral
+propositions and label information type, source relation, factual status, and
+salience.  Source relation is one of explicit, entailed, contradicted, absent,
+or uncertain.  Structured data can verify delivery outcomes and score states,
+but not tactics, conditions, shot quality, or commentator interpretation.
+
+Two cricket-literate annotators will independently label a held-out subset.
+Original labels are preserved before adjudication.  Agreement will be reported
+with label distributions and an appropriate categorical statistic; annotation
+guidelines will be revised only on calibration and development data.
+
+\section{Preliminary Results}
+
+Table~\ref{tab:pilot} reports the engineering pilot.  Every normalized
+Source-A event has an exact structured counterpart under the canonical event
+key, and no commentary is missing in these selected matches.  The window set
+contains varied event types, including quiet overs, but no Source B.  Thus the
+result validates normalization and window construction only; it provides no
+evidence yet that multi-source summarization improves coverage.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Match & Events & Matched & Windows & Boundary & Wicket & Extra & Quiet & Missing text \\
+\midrule
+T20 World Cup final & 251 & 251 & 40 & 29 & 12 & 10 & 5 & 0 \\
+IPL final & 184 & 184 & 30 & 17 & 12 & 7 & 5 & 0 \\
+Champions Trophy final & 609 & 609 & 99 & 34 & 13 & 14 & 49 & 0 \\
+\midrule
+Total & 1,044 & 1,044 & 169 & 80 & 37 & 31 & 59 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Structured alignment and over-window construction. Event-category
+columns count windows and overlap; one window may contain several categories.}
+\label{tab:pilot}
+\end{table*}
+
+\section{Planned Experiments and Evaluation}
+
+All systems will use the same generation model, decoding settings, and output
+budget.  Table~\ref{tab:systems} adds a Source-B-only control to the proposal
+because either source could be systematically richer.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lll}
+\toprule
+Condition & Input & Procedure \\
+\midrule
+A-only & A & Direct summary \\
+B-only & B & Direct summary \\
+AB-direct & A+B & Direct summary \\
+AB-units & A+B & Extract, merge, select, realize \\
+AB-no-select & A+B & Unit-stage ablation \\
+\bottomrule
+\end{tabular}
+\caption{Planned matched-budget conditions.}
+\label{tab:systems}
+\end{table}
+
+Let $U_{\mathrm{sal}}^w$ be salient human units and
+$U_y^w$ the units expressed by a summary.  Salient coverage is
+\[
+R_{\mathrm{sal}}^w =
+\frac{|U_y^w \cap U_{\mathrm{sal}}^w|}{|U_{\mathrm{sal}}^w|}.
+\]
+We will additionally report unit precision, A-only and B-only recall, and
+redundant-unit rate.  For atomic summary claims $C^w$, supported-claim rate is
+\[
+F_{\mathrm{sup}}^w =
+\frac{|\{c\in C^w: c\text{ is supported}\}|}{|C^w_{\mathrm{eligible}}|}.
+\]
+Unsupported, contradicted, attribution-error, and not-verifiable rates remain
+separate.  Results will include micro averages over units or claims, macro
+averages over windows, paired uncertainty intervals, and qualitative error
+cases.
+
+An anonymized LLM judge will receive only source passages, structured evidence,
+and a system summary.  It must return atomic claims, allowed labels, evidence
+spans, and confidence in a fixed JSON schema.  Against adjudicated human labels
+we will report per-class precision and recall, macro F1, and a confusion matrix;
+the judge will not be treated as ground truth.
+
+\section{Project Plan}
+
+The immediate dependency is a permitted, independently produced source with
+overlapping matches.  While responses are pending, we can finish the ACL
+manuscript scaffold, annotation calibration materials, scoring code, prompt
+specifications, and run manifests.  Once access is resolved, the remaining
+sequence is: verify source independence and overlap; freeze match-level splits;
+align and manually audit pairs; calibrate and double-annotate a subset; freeze
+prompts; run matched-budget systems; and conduct blinded evaluation.
+
+If no suitable source is available by the alignment milestone, we will remove
+the multi-source claim rather than scrape without permission.  The fallback is
+a cricket-domain faithfulness benchmark using Source A under permitted
+processing, structured event checks, human claim labels, and automatic-judge
+meta-evaluation.  This preserves the professor's requested emphasis on ground
+truth and faithfulness but is explicitly a narrower research question.
+
+\section{Limitations}
+
+The present pilot overrepresents finals and cannot support population-level
+claims.  Commentary provenance and redistribution rights remain unresolved.
+Structured match data verifies only objective event facts.  Human unit
+boundaries and salience are subjective, so agreement and adjudication are part
+of the result rather than administrative details.  Finally, a small course
+dataset will support focused error analysis, not broad claims about all cricket
+competitions or commentary providers.
+
+\bibliography{references}
+
+\end{document}

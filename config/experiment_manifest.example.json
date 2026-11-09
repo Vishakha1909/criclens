@@ -1,0 +1,32 @@
+{
+  "manifest_version": 1,
+  "status": "template_not_executed",
+  "experiment_id": null,
+  "created_at_utc": null,
+  "git_commit": null,
+  "dataset_snapshot": {
+    "source_a_revision": "b16a6fad38a8d5d3a9e49ec8c857156875cfe081",
+    "source_b_id": null,
+    "source_b_permission_evidence": null,
+    "split_manifest_sha256": null
+  },
+  "system_condition": null,
+  "prompt_version": null,
+  "prompt_sha256": null,
+  "model": {
+    "provider": null,
+    "identifier": null,
+    "version": null,
+    "temperature": null,
+    "seed": null,
+    "max_output_tokens": null
+  },
+  "input_count": null,
+  "output_count": null,
+  "parse_failure_count": null,
+  "retry_count": null,
+  "started_at_utc": null,
+  "completed_at_utc": null,
+  "output_sha256": null,
+  "notes": "Fill every null field that applies before treating a run as experimental evidence."
+}

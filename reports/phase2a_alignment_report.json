@@ -1,0 +1,160 @@
+{
+  "report_version": 1,
+  "generated_at_utc": "2026-11-09T09:44:35.115521+00:00",
+  "config": "config/pilot_matches.json",
+  "purpose": "Engineering smoke test only; not the final experimental sample.",
+  "cricsheet_archives": {
+    "t20s_json.zip": {
+      "path": "data/raw/cricsheet/t20s_json.zip",
+      "sha256": "956f29df9d2b95dd6fe12de5bc70d4522f23693e5e7e2ac4c1a004e1b541ad8e",
+      "size_bytes": 23330741
+    },
+    "ipl_json.zip": {
+      "path": "data/raw/cricsheet/ipl_json.zip",
+      "sha256": "46ff2f5e41147510a55502e52ea8761b216a319974cad907d6ff2d8c2d4be495",
+      "size_bytes": 5214168
+    },
+    "odis_json.zip": {
+      "path": "data/raw/cricsheet/odis_json.zip",
+      "sha256": "ee59a7778ad4c0d7b676cd2d111a694126178b611404c2dd37e0ec8aeee3ca95",
+      "size_bytes": 21914715
+    }
+  },
+  "matches": [
+    {
+      "match_id": "1415755",
+      "source_a_file": "T20 WC 2024 Commentary Datasets/Final IND vs SA.xlsx",
+      "cricsheet_archive": "t20s_json.zip",
+      "source_a_sha256": "bbe4a97b210cac5100e6b2a1fcc4a62f6ae44877c09a2411c239ad0a3f7f527a",
+      "source_a_normalized": "data/interim/phase2a/1415755_source_a.csv",
+      "cricsheet_normalized": "data/interim/phase2a/1415755_cricsheet.csv",
+      "comparison": {
+        "source_a_rows": 251,
+        "cricsheet_rows": 251,
+        "matched_rows": 251,
+        "source_a_only_rows": 0,
+        "cricsheet_only_rows": 0,
+        "commentary_missing_rows": 0,
+        "source_a_event_counts": {
+          "boundaries": 41,
+          "wides": 9,
+          "no_balls": 2,
+          "wickets": 15,
+          "repeated_label_rows": 11
+        },
+        "field_agreement": {
+          "runs_total": {
+            "agree": 251,
+            "disagree": 0
+          },
+          "runs_batter": {
+            "agree": 251,
+            "disagree": 0
+          },
+          "is_wide": {
+            "agree": 251,
+            "disagree": 0
+          },
+          "is_no_ball": {
+            "agree": 251,
+            "disagree": 0
+          },
+          "is_wicket": {
+            "agree": 251,
+            "disagree": 0
+          }
+        }
+      }
+    },
+    {
+      "match_id": "1426312",
+      "source_a_file": "IPL 2024 Commentary Datasets/Final SRH vs KKR.xlsx",
+      "cricsheet_archive": "ipl_json.zip",
+      "source_a_sha256": "bdaad80fe8c569f80b44245ce4aa7a8754bc14a3b51cdb838d97a45843094c7b",
+      "source_a_normalized": "data/interim/phase2a/1426312_source_a.csv",
+      "cricsheet_normalized": "data/interim/phase2a/1426312_cricsheet.csv",
+      "comparison": {
+        "source_a_rows": 184,
+        "cricsheet_rows": 184,
+        "matched_rows": 184,
+        "source_a_only_rows": 0,
+        "cricsheet_only_rows": 0,
+        "commentary_missing_rows": 0,
+        "source_a_event_counts": {
+          "boundaries": 27,
+          "wides": 10,
+          "no_balls": 0,
+          "wickets": 12,
+          "repeated_label_rows": 10
+        },
+        "field_agreement": {
+          "runs_total": {
+            "agree": 184,
+            "disagree": 0
+          },
+          "runs_batter": {
+            "agree": 184,
+            "disagree": 0
+          },
+          "is_wide": {
+            "agree": 184,
+            "disagree": 0
+          },
+          "is_no_ball": {
+            "agree": 184,
+            "disagree": 0
+          },
+          "is_wicket": {
+            "agree": 184,
+            "disagree": 0
+          }
+        }
+      }
+    },
+    {
+      "match_id": "1466428",
+      "source_a_file": "ICC Champions Trophy 2025 Commentary Datasets/Final IND vs NZ.xlsx",
+      "cricsheet_archive": "odis_json.zip",
+      "source_a_sha256": "18d377548f616d22c4ce57aea6642df5f1ee8535d5f2d3f10ab6197a7300dce7",
+      "source_a_normalized": "data/interim/phase2a/1466428_source_a.csv",
+      "cricsheet_normalized": "data/interim/phase2a/1466428_cricsheet.csv",
+      "comparison": {
+        "source_a_rows": 609,
+        "cricsheet_rows": 609,
+        "matched_rows": 609,
+        "source_a_only_rows": 0,
+        "cricsheet_only_rows": 0,
+        "commentary_missing_rows": 0,
+        "source_a_event_counts": {
+          "boundaries": 41,
+          "wides": 15,
+          "no_balls": 0,
+          "wickets": 13,
+          "repeated_label_rows": 15
+        },
+        "field_agreement": {
+          "runs_total": {
+            "agree": 609,
+            "disagree": 0
+          },
+          "runs_batter": {
+            "agree": 609,
+            "disagree": 0
+          },
+          "is_wide": {
+            "agree": 609,
+            "disagree": 0
+          },
+          "is_no_ball": {
+            "agree": 609,
+            "disagree": 0
+          },
+          "is_wicket": {
+            "agree": 609,
+            "disagree": 0
+          }
+        }
+      }
+    }
+  ]
+}

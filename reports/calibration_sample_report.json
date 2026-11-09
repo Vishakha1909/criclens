@@ -1,0 +1,38 @@
+{
+  "purpose": "Source-A-only annotation calibration; not a multi-source or held-out evaluation sample",
+  "seed": "criclens-calibration-v1",
+  "per_stratum_requested": 2,
+  "stratum_precedence": [
+    "wicket",
+    "extra",
+    "boundary",
+    "quiet",
+    "other"
+  ],
+  "candidate_windows": 169,
+  "available_by_stratum": {
+    "wicket": 37,
+    "extra": 21,
+    "boundary": 52,
+    "quiet": 59,
+    "other": 0
+  },
+  "selected_windows": 8,
+  "selected_by_stratum": {
+    "wicket": 2,
+    "extra": 2,
+    "boundary": 2,
+    "quiet": 2,
+    "other": 0
+  },
+  "selected_window_ids": [
+    "1415755:i1:o18",
+    "1426312:i1:o17",
+    "1466428:i1:o5",
+    "1415755:i1:o17",
+    "1466428:i1:o28",
+    "1466428:i2:o5",
+    "1466428:i2:o2",
+    "1466428:i1:o27"
+  ]
+}

@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.venv/
+venv/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+tmp/
+paper/debug-build/
+
+# Raw source datasets are preserved locally, but are not re-published here.
+data/raw/**
+
+# Generated scratch data and notebook outputs.
+data/interim/**
+data/processed/**
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Local audit outputs contain sample rows from source commentary. Regenerate
+# them locally; do not upload those excerpts until content rights are clear.
+reports/dataset_audit.json
+reports/dataset_audit.md
+

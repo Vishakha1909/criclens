@@ -1,0 +1,21 @@
+{
+  "purpose": "Engineering smoke test only; not the final experimental sample.",
+  "matches": [
+    {
+      "match_id": "1415755",
+      "source_a_file": "T20 WC 2024 Commentary Datasets/Final IND vs SA.xlsx",
+      "cricsheet_archive": "t20s_json.zip"
+    },
+    {
+      "match_id": "1426312",
+      "source_a_file": "IPL 2024 Commentary Datasets/Final SRH vs KKR.xlsx",
+      "cricsheet_archive": "ipl_json.zip"
+    },
+    {
+      "match_id": "1466428",
+      "source_a_file": "ICC Champions Trophy 2025 Commentary Datasets/Final IND vs NZ.xlsx",
+      "cricsheet_archive": "odis_json.zip"
+    }
+  ]
+}
+

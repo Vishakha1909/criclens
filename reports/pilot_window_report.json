@@ -1,0 +1,42 @@
+{
+  "window_definition": "one over, separated by match and innings",
+  "source_b_included": false,
+  "total_windows": 169,
+  "total_events": 1044,
+  "matches": [
+    {
+      "match_id": "1415755",
+      "windows": 40,
+      "events": 251,
+      "windows_with_boundaries": 29,
+      "windows_with_wickets": 12,
+      "windows_with_extras": 10,
+      "quiet_windows": 5,
+      "missing_commentary_events": 0
+    },
+    {
+      "match_id": "1426312",
+      "windows": 30,
+      "events": 184,
+      "windows_with_boundaries": 17,
+      "windows_with_wickets": 12,
+      "windows_with_extras": 7,
+      "quiet_windows": 5,
+      "missing_commentary_events": 0
+    },
+    {
+      "match_id": "1466428",
+      "windows": 99,
+      "events": 609,
+      "windows_with_boundaries": 34,
+      "windows_with_wickets": 13,
+      "windows_with_extras": 14,
+      "quiet_windows": 49,
+      "missing_commentary_events": 0
+    }
+  ],
+  "report_version": 1,
+  "generated_at_utc": "2026-11-09T09:15:22.599071+00:00",
+  "windows_output": "data/interim/phase2a/pilot_windows.jsonl",
+  "annotation_output": "data/interim/phase2a/annotation_windows.csv"
+}
