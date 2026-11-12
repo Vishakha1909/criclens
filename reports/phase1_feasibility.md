@@ -100,6 +100,18 @@ Accordingly:
   two sites may syndicate or copy the same underlying feed.
 - Publisher, collection method, and original rights holder remain unknown.
 
+### Post-audit update (2026-11-12)
+
+After this audit, the repository maintainer told the researcher in a phone
+conversation that the commentary text derives from live television commentary
+and authorized its use for this noncommercial academic project. This updates
+the earlier finding that no origin information was available outside the
+repository. The specific broadcaster, transcription procedure, degree of
+verbatim transcription or editing, and authority to redistribute underlying
+broadcast-derived content were not documented. Source A should therefore be
+described as **written commentary reportedly derived from live television**,
+not as a verified independent broadcast transcript.
+
 ## License and permissions
 
 The GitHub repository includes an Apache License 2.0 file. That is evidence of

@@ -4,7 +4,7 @@ Last updated: 2026-11-09
 
 | Candidate | Intended role | Status | Evidence needed |
 |---|---|---|---|
-| AmitBhowmick01 repository | Source A | Local snapshot audited; [provenance issue #1](https://github.com/AmitBhowmick01/Cricket-Ball-By-Ball-Commentary-Datasets/issues/1) open; response pending | Maintainer response naming provider, collection method, and permission basis |
+| AmitBhowmick01 repository | Source A | Local snapshot audited; maintainer stated by phone on 2026-11-12 that the text derives from live television commentary and authorized noncommercial academic use | Broadcaster identity, transcription procedure, and third-party/public-redistribution authority remain undocumented |
 | ICC match commentary | Possible source B | Academic-use request sent by researcher; response pending | Written permission, provider identity, collection method, model-processing and quotation terms |
 | Cricbuzz | Possible source B | Not requested; scraping prohibited by default terms | Express written permission and confirmation of commentary provider |
 | Stats Perform/Opta | Possible licensed source B | Not requested | Academic access terms, historical sample, authorship/provider identity |

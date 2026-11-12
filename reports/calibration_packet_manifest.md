@@ -22,9 +22,10 @@ annotation instructions before Source B is obtained.
 - Unit capacity: 12 blank unit slots per window, 96 per annotator
 
 The packet directory is Git-ignored because the workbooks contain controlled
-excerpts of commentary whose upstream content rights remain unresolved. Share
-each workbook privately with only its assigned annotator. Do not publish the
-files or commit them to the repository.
+excerpts of broadcast-derived commentary. The repository maintainer authorized
+noncommercial academic use orally on 2026-11-12, but public redistribution was
+not documented. Share each workbook privately with only its assigned annotator.
+Do not publish the files or commit them to the repository.
 
 ## Independence and analysis
 

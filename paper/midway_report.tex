@@ -22,8 +22,11 @@ combining independently produced commentary improves summary coverage without
 reducing faithfulness.  We report progress toward a provenance-aware aligned
 dataset and a controlled comparison of direct large language model
 summarization with an explicit information-unit selection pipeline.  A dataset
-audit uncovered unresolved commentary provenance and duplication hazards, so
-no second source has been scraped or fabricated.  We implemented deterministic
+audit uncovered undocumented commentary provenance and duplication hazards.
+The repository maintainer later reported that the text derives from live
+television and authorized noncommercial academic use; broadcaster and
+transcription details remain undocumented.  No second source has been scraped
+or fabricated.  We implemented deterministic
 delivery normalization, aligned a three-match engineering pilot with licensed
 structured match data, constructed over-level windows, and specified human
 coverage and claim-level faithfulness protocols.  The pilot establishes the
@@ -102,12 +105,14 @@ audit decomposition separately.
 Source A is the public Cricket-Ball-By-Ball-Commentary-Datasets repository
 \citep{bhowmick-commentary}.  Its workbooks contain delivery metadata and
 written commentary, but its README does not identify the original commentary
-publisher, collection route, or content permission.  The repository's
-Apache-2.0 file is therefore recorded separately from the unresolved rights in
-the embedded text.  We opened a public provenance question and requested
-academic-use information from a prospective second provider.  Raw commentary
-is excluded from version control and will not be redistributed while rights
-remain uncertain.
+publisher or collection route.  In a November 12, 2026 phone conversation,
+the repository maintainer told the researcher that the text derives from live
+television commentary and authorized its use for this noncommercial academic
+project.  The specific broadcaster, transcription procedure, and authority to
+redistribute underlying broadcast-derived text were not documented.  We
+therefore record the repository's Apache-2.0 license separately from embedded
+content rights.  Raw commentary remains excluded from version control and is
+not redistributed.
 
 The audit recursively records file hashes, rows, columns, missingness,
 duplicates, samples, and candidate alignment fields.  It distinguishes
@@ -260,7 +265,9 @@ truth and faithfulness but is explicitly a narrower research question.
 \section{Limitations}
 
 The present pilot overrepresents finals and cannot support population-level
-claims.  Commentary provenance and redistribution rights remain unresolved.
+claims.  Source A is reported to derive from live television, but the specific
+broadcaster, transcription procedure, and public redistribution rights remain
+undocumented.
 Structured match data verifies only objective event facts.  Human unit
 boundaries and salience are subjective, so agreement and adjudication are part
 of the result rather than administrative details.  Finally, a small course

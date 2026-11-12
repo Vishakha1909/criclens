@@ -27,7 +27,9 @@ Checked: 2026-11-09
 
 ## Research status stated in the paper
 
-- Source A has unresolved commentary provenance.
+- Source A is reported by the repository maintainer to derive from live
+  television commentary; academic use was authorized orally, while broadcaster,
+  transcription, and public-redistribution details remain undocumented.
 - Source B has not been obtained or fabricated.
 - The three matches are engineering smoke tests, not a representative sample.
 - Structured alignment does not establish source independence or multi-source
