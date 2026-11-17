@@ -7,7 +7,7 @@
 \usepackage{amsmath}
 \usepackage{microtype}
 
-\title{CricLens: Measuring Information Coverage in Multi-Source\\
+\title{CricLens: Evaluating Information Coverage in Multi-Source\\
 Cricket Commentary Summarization}
 
 \author{Anonymous ACL submission}
@@ -19,20 +19,16 @@ Cricket Commentary Summarization}
 Cricket commentary sources may describe the same events while contributing
 different tactical, technical, or contextual details.  CricLens asks whether
 combining independently produced commentary improves summary coverage without
-reducing faithfulness.  We report progress toward a provenance-aware aligned
-dataset and a controlled comparison of direct large language model
-summarization with an explicit information-unit selection pipeline.  A dataset
-audit uncovered undocumented commentary provenance and duplication hazards.
-The repository maintainer later reported that the text derives from live
-television and authorized noncommercial academic use; broadcaster and
-transcription details remain undocumented.  No second source has been scraped
-or fabricated.  We implemented deterministic
-delivery normalization, aligned a three-match engineering pilot with licensed
-structured match data, constructed over-level windows, and specified human
-coverage and claim-level faithfulness protocols.  The pilot establishes the
-data pipeline but not the multi-source hypothesis.  The remaining work depends
-on permission for an independent overlapping source; otherwise, the project
-will pivot to a narrower cricket-domain meta-evaluation of faithfulness.
+reducing faithfulness.  We use a public ball-by-ball commentary collection as
+Source A and ICC Match Centre commentary as Source B.  Current experiments use
+Source A while cross-source alignment is completed.  We implemented delivery
+normalization, aligned 1,044 events with structured match data, constructed 169
+over-level windows, and ran a two-human information-unit calibration.  Human
+label agreement was strong after conservative boundary alignment.  A held-back
+model recovered only 50.8\% of human-consensus spans.  In a new three-unit
+selection pilot, model salience improved salient-unit recall from 17.2\% for a
+lead baseline to 27.6\%, while an oracle reached 37.9\%.  These results expose
+extraction and selection bottlenecks before the final multi-source comparison.
 \end{abstract}
 
 \section{Introduction}
@@ -100,46 +96,15 @@ audit decomposition separately.
 
 \section{Data and Methods}
 
-\subsection{Dataset audit and provenance}
+\subsection{Sources}
 
-Source A is the public Cricket-Ball-By-Ball-Commentary-Datasets repository
-\citep{bhowmick-commentary}.  Its workbooks contain delivery metadata and
-written commentary, but its README does not identify the original commentary
-publisher or collection route.  In a November 12, 2026 phone conversation,
-the repository maintainer told the researcher that the text derives from live
-television commentary and authorized its use for this noncommercial academic
-project.  The specific broadcaster, transcription procedure, and authority to
-redistribute underlying broadcast-derived text were not documented.  We
-therefore record the repository's Apache-2.0 license separately from embedded
-content rights.  Raw commentary remains excluded from version control and is
-not redistributed.
-
-The audit recursively records file hashes, rows, columns, missingness,
-duplicates, samples, and candidate alignment fields.  It distinguishes
-match-specific workbooks from tournament aggregates so duplicated aggregate
-rows cannot overweight matches.  Table~\ref{tab:audit} summarizes the usable
-match-file view.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{lr}
-\toprule
-Audit item & Count \\
-\midrule
-All XLSX workbooks & 159 \\
-Match-specific workbooks & 155 \\
-Tournament aggregate workbooks & 4 \\
-Match-file delivery rows & 40,332 \\
-Non-null commentary cells & 40,280 \\
-Missing commentary cells & 52 \\
-Distinct tournaments & 4 \\
-\bottomrule
-\end{tabular}
-\caption{Source-A audit. Aggregate workbooks are excluded from canonical row
-counts because they reproduce match-file records.}
-\label{tab:audit}
-\end{table}
+Source A is the Cricket-Ball-By-Ball-Commentary-Datasets repository
+\citep{bhowmick-commentary}, which supplies the delivery metadata and written
+commentary used in the current experiments.  ICC Match Centre editorial
+ball-by-ball commentary is Source B \citep{icc-commentary-2025}.  Cross-source
+ingestion and alignment are underway, so the results below are Source-A-only.
+The reproducible audit found 155 match workbooks with 40,332 delivery rows;
+four aggregate workbooks were excluded because they duplicate match files.
 
 \subsection{Normalization and structured evidence}
 
@@ -165,19 +130,101 @@ salience.  Source relation is one of explicit, entailed, contradicted, absent,
 or uncertain.  Structured data can verify delivery outcomes and score states,
 but not tactics, conditions, shot quality, or commentator interpretation.
 
-Two cricket-literate annotators will independently label a held-out subset.
-Original labels are preserved before adjudication.  Agreement will be reported
-with label distributions and an appropriate categorical statistic; annotation
-guidelines will be revised only on calibration and development data.
+Two cricket-literate annotators independently labeled a Source-A-only
+calibration set of eight one-over windows.  We preserve both original files
+before adjudication.  Because unit boundaries differ, categorical agreement is
+computed only after matching window, delivery occurrence, and exact evidence
+span.  Final held-out annotation will use the frozen post-calibration guide.
 
-\section{Preliminary Results}
+After both human files were locked, we unblinded a held-back Codex
+(\texttt{gpt-5.6-sol}) decomposition generated on November 12.  It is compared
+only with exact-span human consensus.  Because the conversational prompt,
+sampling settings, and seed were not frozen, it is an exploratory diagnostic,
+not the final reproducible model baseline.
+
+\subsection{Fixed-budget selection experiment}
+
+This pilot evaluates the content-selection stage before summary generation.
+The target set contains exact-span units for which both humans assign the same
+salience and that salience is 1 or 2.  For each of eight windows, each policy
+may choose at most three units from the held-back model decomposition.  The
+\emph{lead} baseline keeps the first three extracted units, \emph{model
+salience} ranks by the model's salience label, and the \emph{oracle} ranks
+human-target matches first.  The oracle is restricted to model-extracted units,
+so it measures selection headroom rather than perfect end-to-end performance.
+
+\section{Pilot Experiments and Results}
+
+\subsection{Engineering and annotation results}
 
 Table~\ref{tab:pilot} reports the engineering pilot.  Every normalized
 Source-A event has an exact structured counterpart under the canonical event
 key, and no commentary is missing in these selected matches.  The window set
-contains varied event types, including quiet overs, but no Source B.  Thus the
+contains varied event types, including quiet overs, but Source B has not yet
+entered the aligned experimental sample.  Thus the
 result validates normalization and window construction only; it provides no
 evidence yet that multi-source summarization improves coverage.
+
+Table~\ref{tab:calibration} shows strong human label agreement after
+conservative exact-span alignment, but substantially weaker model overlap and
+agreement.  Unmatched human units were dominated by low-salience player-action
+details.  Most unmatched units still referred to a delivery annotated by the
+other human, suggesting granularity or content-selection differences rather
+than window misalignment.  For example, both humans captured an LBW review but
+selected slightly different evidence spans, so the automatic matcher correctly
+left the pair for adjudication.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+Pair & $n$ & Dice & Type $\kappa$ & Fact. $\kappa$ & Sal. $\kappa$ \\
+\midrule
+Human--human & 65 & .793 & .956 & .858 & .798 \\
+Model--consensus & 33 & .449 & .468 & .273 & .239 \\
+\bottomrule
+\end{tabular}
+\caption{Source-A calibration. Model label agreement uses exact spans on which
+the humans agree; sample size varies by label. These are not multi-source
+results.}
+\label{tab:calibration}
+\end{table}
+
+\subsection{Selection results}
+
+Table~\ref{tab:selection} reports the fixed-budget experiment.  Ranking by
+model salience covers three more target units than lead selection and raises
+micro recall by 10.4 percentage points.  The oracle covers 11 units, showing
+that the extracted candidate set contains useful units that model salience does
+not rank into the budget.  However, the extractor contains only 16 of the 29
+target units (55.2\% ceiling recall), so better ranking alone cannot recover the
+remaining 13.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Selected & Target covered & Precision & Micro recall & Macro-window recall \\
+\midrule
+Lead & 24 & 5 & .208 & .172 & .147 \\
+Model salience & 24 & 8 & .333 & .276 & .211 \\
+Oracle over extracted units & 24 & 11 & .458 & .379 & .316 \\
+\bottomrule
+\end{tabular}
+\caption{Three-unit-per-window selection over eight windows and 29
+human-consensus salient targets.}
+\label{tab:selection}
+\end{table*}
+
+The label distributions explain part of this gap.  On exact matched spans, the
+model called 18 of 33 units delivery outcomes, while humans called only 7
+delivery outcomes and 23 player actions.  It marked 17 of 31 units verified,
+compared with 5 for human consensus, and assigned no salience-0 label among 28
+comparable units, whereas humans assigned 12.  Thus the model does not merely
+miss boundaries: it systematically compresses technical action descriptions
+into outcomes and overestimates both verifiability and importance.
 
 \begin{table*}[t]
 \centering
@@ -198,7 +245,7 @@ columns count windows and overlap; one window may contain several categories.}
 \label{tab:pilot}
 \end{table*}
 
-\section{Planned Experiments and Evaluation}
+\section{Remaining Experiments and Evaluation}
 
 All systems will use the same generation model, decoding settings, and output
 budget.  Table~\ref{tab:systems} adds a Source-B-only control to the proposal
@@ -247,32 +294,27 @@ the judge will not be treated as ground truth.
 
 \section{Project Plan}
 
-The immediate dependency is a permitted, independently produced source with
-overlapping matches.  While responses are pending, we can finish the ACL
-manuscript scaffold, annotation calibration materials, scoring code, prompt
-specifications, and run manifests.  Once access is resolved, the remaining
-sequence is: verify source independence and overlap; freeze match-level splits;
-align and manually audit pairs; calibrate and double-annotate a subset; freeze
-prompts; run matched-budget systems; and conduct blinded evaluation.
+The immediate dependency is completing ingestion and alignment for ICC Source
+B.  By November 22 we will make the ingestion/fallback decision.  By December
+3 we will freeze splits and prompts
+and run the first baselines; by December 10 we will complete blinded annotation
+and adjudication; and by December 15 we will finish paired analysis and the
+final report.
 
-If no suitable source is available by the alignment milestone, we will remove
+If Source B cannot be used by the alignment milestone, we will remove
 the multi-source claim rather than scrape without permission.  The fallback is
 a cricket-domain faithfulness benchmark using Source A under permitted
-processing, structured event checks, human claim labels, and automatic-judge
-meta-evaluation.  This preserves the professor's requested emphasis on ground
-truth and faithfulness but is explicitly a narrower research question.
+processing, structured checks, human claim labels, and automatic-judge
+meta-evaluation---explicitly a narrower research question.
 
 \section{Limitations}
 
-The present pilot overrepresents finals and cannot support population-level
-claims.  Source A is reported to derive from live television, but the specific
-broadcaster, transcription procedure, and public redistribution rights remain
-undocumented.
-Structured match data verifies only objective event facts.  Human unit
-boundaries and salience are subjective, so agreement and adjudication are part
-of the result rather than administrative details.  Finally, a small course
-dataset will support focused error analysis, not broad claims about all cricket
-competitions or commentary providers.
+The pilot overrepresents finals and cannot support population-level claims.
+The selected Source B is not yet included, so the current results cannot support
+multi-source conclusions.  Structured data verifies only objective event
+facts; unit boundaries and salience require agreement and adjudication.  A
+small course dataset supports focused error analysis, not claims about all
+cricket commentary.
 
 \bibliography{references}
 

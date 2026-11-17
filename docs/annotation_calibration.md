@@ -82,3 +82,15 @@ After both independent files are locked, compare unit boundaries first. Align
 equivalent units, then discuss relation, type, factual status, and salience.
 Store the adjudicated result separately; never overwrite either original file.
 Record a short reason for every change.
+
+## Completed Source-A calibration
+
+On 2026-11-16, the project lead attested that two cricket-literate humans had
+completed the eight-window Source-A packet independently. Their original files
+were hashed and preserved locally. The held-back model workbook was unblinded
+only after the human files were locked. Conservative exact-span results,
+unmatched-unit diagnostics, and the exploratory model comparison are recorded
+in `reports/calibration_agreement.md`.
+
+This exercise calibrates unit boundaries and labels. It is not the final
+held-out set and does not evaluate multi-source complementarity.

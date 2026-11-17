@@ -1,0 +1,596 @@
+{
+  "annotator_a_units": 89,
+  "annotator_b_units": 75,
+  "exact_span_matches": 65,
+  "exact_span_coverage_a": 0.7303370786516854,
+  "exact_span_coverage_b": 0.8666666666666667,
+  "exact_span_dice": 0.7926829268292683,
+  "exact_span_jaccard": 0.6565656565656566,
+  "exact_claim_text_matches": 3,
+  "duplicate_alignment_keys_a": [],
+  "duplicate_alignment_keys_b": [
+    {
+      "window_id": "1466428:i1:o5",
+      "delivery_id": "5.1",
+      "evidence_sha256": "3a2483c17dc6c990020a67e85984f92777f73d08911511f8bb39608a012b5170"
+    }
+  ],
+  "label_agreement": {
+    "unit_type": {
+      "observed_agreement": 0.9846153846153847,
+      "cohen_kappa": 0.955661664392906,
+      "kappa_note": null,
+      "categories": [
+        "delivery_outcome",
+        "player_action",
+        "score_state",
+        "tactical"
+      ],
+      "counts_a": {
+        "delivery_outcome": 10,
+        "player_action": 51,
+        "score_state": 3,
+        "tactical": 1
+      },
+      "counts_b": {
+        "delivery_outcome": 10,
+        "player_action": 52,
+        "score_state": 2,
+        "tactical": 1
+      }
+    },
+    "relation": {
+      "observed_agreement": 1.0,
+      "cohen_kappa": null,
+      "kappa_note": "undefined because every aligned item has the same label",
+      "categories": [
+        "explicit"
+      ],
+      "counts_a": {
+        "explicit": 65
+      },
+      "counts_b": {
+        "explicit": 65
+      }
+    },
+    "factual_status": {
+      "observed_agreement": 0.9692307692307692,
+      "cohen_kappa": 0.8577680525164113,
+      "kappa_note": null,
+      "categories": [
+        "not_verifiable",
+        "verified"
+      ],
+      "counts_a": {
+        "not_verifiable": 58,
+        "verified": 7
+      },
+      "counts_b": {
+        "not_verifiable": 56,
+        "verified": 9
+      }
+    },
+    "salience": {
+      "observed_agreement": 0.8769230769230769,
+      "cohen_kappa": 0.7981366459627328,
+      "kappa_note": null,
+      "categories": [
+        "0",
+        "1",
+        "2"
+      ],
+      "counts_a": {
+        "0": 36,
+        "1": 20,
+        "2": 9
+      },
+      "counts_b": {
+        "0": 28,
+        "1": 28,
+        "2": 9
+      }
+    }
+  },
+  "per_window": {
+    "1415755:i1:o17": {
+      "annotator_a_units": 12,
+      "annotator_b_units": 10,
+      "exact_span_matches": 9
+    },
+    "1415755:i1:o18": {
+      "annotator_a_units": 12,
+      "annotator_b_units": 10,
+      "exact_span_matches": 9
+    },
+    "1426312:i1:o17": {
+      "annotator_a_units": 12,
+      "annotator_b_units": 9,
+      "exact_span_matches": 8
+    },
+    "1466428:i1:o27": {
+      "annotator_a_units": 11,
+      "annotator_b_units": 10,
+      "exact_span_matches": 10
+    },
+    "1466428:i1:o28": {
+      "annotator_a_units": 10,
+      "annotator_b_units": 9,
+      "exact_span_matches": 7
+    },
+    "1466428:i1:o5": {
+      "annotator_a_units": 11,
+      "annotator_b_units": 9,
+      "exact_span_matches": 7
+    },
+    "1466428:i2:o2": {
+      "annotator_a_units": 10,
+      "annotator_b_units": 9,
+      "exact_span_matches": 7
+    },
+    "1466428:i2:o5": {
+      "annotator_a_units": 11,
+      "annotator_b_units": 9,
+      "exact_span_matches": 8
+    }
+  },
+  "aligned_unit_ids": [
+    {
+      "annotator_a": "annotator_01:1415755:i1:o17:u01",
+      "annotator_b": "annotator_02:1415755:i1:o17:u01"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o17:u04",
+      "annotator_b": "annotator_02:1415755:i1:o17:u03"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o17:u02",
+      "annotator_b": "annotator_02:1415755:i1:o17:u02"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o17:u05",
+      "annotator_b": "annotator_02:1415755:i1:o17:u04"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o17:u08",
+      "annotator_b": "annotator_02:1415755:i1:o17:u06"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o17:u07",
+      "annotator_b": "annotator_02:1415755:i1:o17:u05"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o17:u09",
+      "annotator_b": "annotator_02:1415755:i1:o17:u10"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o17:u12",
+      "annotator_b": "annotator_02:1415755:i1:o17:u07"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o17:u10",
+      "annotator_b": "annotator_02:1415755:i1:o17:u09"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o18:u01",
+      "annotator_b": "annotator_02:1415755:i1:o18:u01"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o18:u03",
+      "annotator_b": "annotator_02:1415755:i1:o18:u02"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o18:u05",
+      "annotator_b": "annotator_02:1415755:i1:o18:u03"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o18:u07",
+      "annotator_b": "annotator_02:1415755:i1:o18:u09"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o18:u08",
+      "annotator_b": "annotator_02:1415755:i1:o18:u04"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o18:u09",
+      "annotator_b": "annotator_02:1415755:i1:o18:u05"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o18:u10",
+      "annotator_b": "annotator_02:1415755:i1:o18:u06"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o18:u12",
+      "annotator_b": "annotator_02:1415755:i1:o18:u07"
+    },
+    {
+      "annotator_a": "annotator_01:1415755:i1:o18:u11",
+      "annotator_b": "annotator_02:1415755:i1:o18:u10"
+    },
+    {
+      "annotator_a": "annotator_01:1426312:i1:o17:u01",
+      "annotator_b": "annotator_02:1426312:i1:o17:u01"
+    },
+    {
+      "annotator_a": "annotator_01:1426312:i1:o17:u02",
+      "annotator_b": "annotator_02:1426312:i1:o17:u02"
+    },
+    {
+      "annotator_a": "annotator_01:1426312:i1:o17:u04",
+      "annotator_b": "annotator_02:1426312:i1:o17:u03"
+    },
+    {
+      "annotator_a": "annotator_01:1426312:i1:o17:u06",
+      "annotator_b": "annotator_02:1426312:i1:o17:u07"
+    },
+    {
+      "annotator_a": "annotator_01:1426312:i1:o17:u09",
+      "annotator_b": "annotator_02:1426312:i1:o17:u05"
+    },
+    {
+      "annotator_a": "annotator_01:1426312:i1:o17:u11",
+      "annotator_b": "annotator_02:1426312:i1:o17:u06"
+    },
+    {
+      "annotator_a": "annotator_01:1426312:i1:o17:u08",
+      "annotator_b": "annotator_02:1426312:i1:o17:u04"
+    },
+    {
+      "annotator_a": "annotator_01:1426312:i1:o17:u12",
+      "annotator_b": "annotator_02:1426312:i1:o17:u08"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u01",
+      "annotator_b": "annotator_02:1466428:i1:o27:u01"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u02",
+      "annotator_b": "annotator_02:1466428:i1:o27:u02"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u03",
+      "annotator_b": "annotator_02:1466428:i1:o27:u08"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u04",
+      "annotator_b": "annotator_02:1466428:i1:o27:u09"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u05",
+      "annotator_b": "annotator_02:1466428:i1:o27:u03"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u06",
+      "annotator_b": "annotator_02:1466428:i1:o27:u04"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u09",
+      "annotator_b": "annotator_02:1466428:i1:o27:u06"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u07",
+      "annotator_b": "annotator_02:1466428:i1:o27:u05"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u10",
+      "annotator_b": "annotator_02:1466428:i1:o27:u07"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o27:u11",
+      "annotator_b": "annotator_02:1466428:i1:o27:u10"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o28:u01",
+      "annotator_b": "annotator_02:1466428:i1:o28:u07"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o28:u02",
+      "annotator_b": "annotator_02:1466428:i1:o28:u01"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o28:u05",
+      "annotator_b": "annotator_02:1466428:i1:o28:u02"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o28:u07",
+      "annotator_b": "annotator_02:1466428:i1:o28:u04"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o28:u08",
+      "annotator_b": "annotator_02:1466428:i1:o28:u05"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o28:u06",
+      "annotator_b": "annotator_02:1466428:i1:o28:u03"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o28:u10",
+      "annotator_b": "annotator_02:1466428:i1:o28:u06"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o5:u04",
+      "annotator_b": "annotator_02:1466428:i1:o5:u03"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o5:u03",
+      "annotator_b": "annotator_02:1466428:i1:o5:u02"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o5:u05",
+      "annotator_b": "annotator_02:1466428:i1:o5:u04"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o5:u06",
+      "annotator_b": "annotator_02:1466428:i1:o5:u05"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o5:u08",
+      "annotator_b": "annotator_02:1466428:i1:o5:u09"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o5:u09",
+      "annotator_b": "annotator_02:1466428:i1:o5:u08"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i1:o5:u11",
+      "annotator_b": "annotator_02:1466428:i1:o5:u06"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o2:u01",
+      "annotator_b": "annotator_02:1466428:i2:o2:u01"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o2:u03",
+      "annotator_b": "annotator_02:1466428:i2:o2:u02"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o2:u04",
+      "annotator_b": "annotator_02:1466428:i2:o2:u03"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o2:u05",
+      "annotator_b": "annotator_02:1466428:i2:o2:u04"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o2:u07",
+      "annotator_b": "annotator_02:1466428:i2:o2:u05"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o2:u08",
+      "annotator_b": "annotator_02:1466428:i2:o2:u06"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o2:u10",
+      "annotator_b": "annotator_02:1466428:i2:o2:u09"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o5:u01",
+      "annotator_b": "annotator_02:1466428:i2:o5:u07"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o5:u04",
+      "annotator_b": "annotator_02:1466428:i2:o5:u02"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o5:u03",
+      "annotator_b": "annotator_02:1466428:i2:o5:u01"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o5:u06",
+      "annotator_b": "annotator_02:1466428:i2:o5:u03"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o5:u08",
+      "annotator_b": "annotator_02:1466428:i2:o5:u04"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o5:u09",
+      "annotator_b": "annotator_02:1466428:i2:o5:u08"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o5:u10",
+      "annotator_b": "annotator_02:1466428:i2:o5:u05"
+    },
+    {
+      "annotator_a": "annotator_01:1466428:i2:o5:u11",
+      "annotator_b": "annotator_02:1466428:i2:o5:u06"
+    }
+  ],
+  "unmatched_analysis": {
+    "definition": "Units not aligned by identical window, delivery occurrence, and evidence span.",
+    "annotator_a": {
+      "count": 24,
+      "same_delivery_present_in_peer": 20,
+      "delivery_absent_from_peer": 4,
+      "type_counts": {
+        "player_action": 23,
+        "score_state": 1
+      },
+      "salience_counts": {
+        "0": 22,
+        "1": 1,
+        "2": 1
+      }
+    },
+    "annotator_b": {
+      "count": 10,
+      "same_delivery_present_in_peer": 10,
+      "delivery_absent_from_peer": 0,
+      "type_counts": {
+        "delivery_outcome": 3,
+        "player_action": 7
+      },
+      "salience_counts": {
+        "0": 4,
+        "1": 4,
+        "2": 2
+      }
+    },
+    "duplicate_alignment_keys_a": [],
+    "duplicate_alignment_keys_b": [
+      {
+        "window_id": "1466428:i1:o5",
+        "delivery_id": "5.1",
+        "evidence_sha256": "3a2483c17dc6c990020a67e85984f92777f73d08911511f8bb39608a012b5170"
+      }
+    ]
+  },
+  "inputs": {
+    "annotator_a": {
+      "name": "ann1_filled_copy.xlsx",
+      "sha256": "de5d583a61ce502a4619b77dbc36a62aa8e860dbf180b04ea75be122d98ac9b6"
+    },
+    "annotator_b": {
+      "name": "ann2_filled_reviewed.xlsx",
+      "sha256": "7eab03cf1c12e936a7335d37d6ad2318a2b88146f3ab111ea6d9ba4c7d753867"
+    }
+  },
+  "model_comparison": {
+    "human_consensus_units": 65,
+    "model_units": 82,
+    "exact_span_matches": 33,
+    "human_consensus_coverage": 0.5076923076923077,
+    "model_unit_overlap_fraction": 0.4024390243902439,
+    "exact_span_dice": 0.4489795918367347,
+    "duplicate_alignment_keys_model": [
+      {
+        "window_id": "1426312:i1:o17",
+        "delivery_id": "17.1",
+        "evidence_sha256": "6ec7e7a762678434173553524a76424aa9f1fe8a9d01727ab13c3adcaf594514"
+      },
+      {
+        "window_id": "1466428:i1:o5",
+        "delivery_id": "5.1#2",
+        "evidence_sha256": "53933f81f0a2117aa23ade07df15f3b377ae2db14ed83235c876a8d4ee60992b"
+      }
+    ],
+    "label_agreement": {
+      "unit_type": {
+        "observed_agreement": 0.6666666666666666,
+        "cohen_kappa": 0.46774193548387083,
+        "kappa_note": null,
+        "categories": [
+          "delivery_outcome",
+          "player_action",
+          "score_state",
+          "tactical"
+        ],
+        "counts_a": {
+          "delivery_outcome": 7,
+          "player_action": 23,
+          "score_state": 2,
+          "tactical": 1
+        },
+        "counts_b": {
+          "delivery_outcome": 18,
+          "player_action": 12,
+          "score_state": 2,
+          "tactical": 1
+        },
+        "human_consensus_items": 33
+      },
+      "relation": {
+        "observed_agreement": 0.696969696969697,
+        "cohen_kappa": 0.0,
+        "kappa_note": null,
+        "categories": [
+          "entailed",
+          "explicit"
+        ],
+        "counts_a": {
+          "explicit": 33
+        },
+        "counts_b": {
+          "entailed": 10,
+          "explicit": 23
+        },
+        "human_consensus_items": 33
+      },
+      "factual_status": {
+        "observed_agreement": 0.6129032258064516,
+        "cohen_kappa": 0.2734375,
+        "kappa_note": null,
+        "categories": [
+          "not_verifiable",
+          "verified"
+        ],
+        "counts_a": {
+          "not_verifiable": 26,
+          "verified": 5
+        },
+        "counts_b": {
+          "not_verifiable": 14,
+          "verified": 17
+        },
+        "human_consensus_items": 31
+      },
+      "salience": {
+        "observed_agreement": 0.4642857142857143,
+        "cohen_kappa": 0.23913043478260865,
+        "kappa_note": null,
+        "categories": [
+          "0",
+          "1",
+          "2"
+        ],
+        "counts_a": {
+          "0": 12,
+          "1": 9,
+          "2": 7
+        },
+        "counts_b": {
+          "1": 18,
+          "2": 10
+        },
+        "human_consensus_items": 28
+      }
+    }
+  },
+  "selection_pilot": {
+    "budget_per_window": 3,
+    "windows": 8,
+    "human_consensus_salient_units": 29,
+    "model_extraction_ceiling_recall": 0.5517241379310345,
+    "duplicate_alignment_keys_model": [
+      {
+        "window_id": "1426312:i1:o17",
+        "delivery_id": "17.1",
+        "evidence_sha256": "6ec7e7a762678434173553524a76424aa9f1fe8a9d01727ab13c3adcaf594514"
+      },
+      {
+        "window_id": "1466428:i1:o5",
+        "delivery_id": "5.1#2",
+        "evidence_sha256": "53933f81f0a2117aa23ade07df15f3b377ae2db14ed83235c876a8d4ee60992b"
+      }
+    ],
+    "selectors": {
+      "lead": {
+        "selected_units": 24,
+        "covered_gold_units": 5,
+        "micro_precision": 0.20833333333333334,
+        "micro_recall": 0.1724137931034483,
+        "macro_window_recall": 0.14702380952380953
+      },
+      "model_salience": {
+        "selected_units": 24,
+        "covered_gold_units": 8,
+        "micro_precision": 0.3333333333333333,
+        "micro_recall": 0.27586206896551724,
+        "macro_window_recall": 0.21071428571428572
+      },
+      "oracle": {
+        "selected_units": 24,
+        "covered_gold_units": 11,
+        "micro_precision": 0.4583333333333333,
+        "micro_recall": 0.3793103448275862,
+        "macro_window_recall": 0.31607142857142856
+      }
+    }
+  },
+  "model_provenance": {
+    "name": "criclens_calibration_annotator_model.xlsx",
+    "sha256": "fec9768dafd66a1af4119f2426ddf5f4908d67c75fb6352f29e99372174125d4",
+    "model_id": "gpt-5.6-sol",
+    "run_date": "2026-11-12",
+    "limitations": "Exact conversational prompt, sampling parameters, and seed were not frozen."
+  }
+}

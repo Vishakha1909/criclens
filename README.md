@@ -109,6 +109,10 @@ Additional reproducible commands:
 
 ```powershell
 python scripts/sample_calibration_windows.py
+python scripts/analyze_annotation_agreement.py path\to\annotator_01.xlsx `
+  path\to\annotator_02.xlsx `
+  --model outputs\01a1bf5f-ffc7-72c0-820e-6f69cf0e45d6_model_holdback\criclens_calibration_annotator_model.xlsx `
+  --model-id gpt-5.6-sol --model-run-date 2026-11-12
 python scripts/package_midway.py
 python scripts/evaluate_labels.py annotator_01.csv annotator_02.csv `
   --key unit_annotation_id --label factual_status
