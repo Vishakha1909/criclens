@@ -331,6 +331,48 @@ def build_selection_pilot(
     }
 
 
+def build_model_error_analysis(
+    units_a: list[AnnotationUnit],
+    units_b: list[AnnotationUnit],
+    model_units: list[AnnotationUnit],
+) -> dict[str, Any]:
+    """Describe extraction misses, extras, and label confusions conservatively."""
+
+    human_pairs, _, _, _, _ = _aligned_units(units_a, units_b)
+    human_by_key = {left.alignment_key: (left, right) for left, right in human_pairs}
+    model_index, _ = _index_unique(model_units)
+    human_keys = set(human_by_key)
+    model_keys = set(model_index)
+    shared = sorted(human_keys & model_keys)
+
+    confusions: dict[str, dict[str, int]] = {}
+    for field in ("unit_type", "factual_status", "salience"):
+        counts: Counter[str] = Counter()
+        for key in shared:
+            left, right = human_by_key[key]
+            if getattr(left, field) != getattr(right, field):
+                continue
+            counts[f"{getattr(left, field)} -> {getattr(model_index[key], field)}"] += 1
+        confusions[field] = dict(sorted(counts.items()))
+
+    missing = [human_by_key[key][0] for key in sorted(human_keys - model_keys)]
+    extra = [model_index[key] for key in sorted(model_keys - human_keys)]
+    return {
+        "human_consensus_units": len(human_keys),
+        "exact_model_matches": len(shared),
+        "missing_human_consensus_units": len(missing),
+        "extra_model_units": len(extra),
+        "confusions": confusions,
+        "missing_by_type": dict(sorted(Counter(unit.unit_type for unit in missing).items())),
+        "missing_by_salience": dict(sorted(Counter(unit.salience for unit in missing).items())),
+        "extra_by_type": dict(sorted(Counter(unit.unit_type for unit in extra).items())),
+        "extra_by_factual_status": dict(
+            sorted(Counter(unit.factual_status for unit in extra).items())
+        ),
+        "definition": "Exact-span structural analysis; semantically equivalent units with different evidence boundaries remain unmatched.",
+    }
+
+
 def unit_as_dict(unit: AnnotationUnit) -> dict[str, str]:
     """Expose a stable serialization for tests and downstream scripts."""
 

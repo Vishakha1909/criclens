@@ -10,6 +10,8 @@ venv/
 .vscode/
 tmp/
 paper/debug-build/
+paper/build-v2/
+paper/build-final/
 
 # Raw source datasets are preserved locally, but are not re-published here.
 data/raw/**
@@ -28,4 +30,6 @@ reports/dataset_audit.md
 # Annotator packets contain controlled excerpts of source commentary and stay
 # local until the commentary provider's research/redistribution rights clear.
 outputs/
+output/
+config/source_a_fallback_summaries_v1.json
 

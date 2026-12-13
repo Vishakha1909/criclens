@@ -1,0 +1,20 @@
+{
+  "experiment_id": "source_a_fallback_v1",
+  "created_date": "2026-12-03",
+  "window_count": 8,
+  "systems": ["direct", "unit_pipeline"],
+  "summary_word_limit": 45,
+  "unit_budget": 3,
+  "blind_random_seed": 5992026,
+  "generation_environment": {
+    "interface": "Codex interactive session",
+    "backend_model_id": "not exposed to the project runtime",
+    "temperature": "not exposed",
+    "seed": "not exposed"
+  },
+  "unit_extraction_source": {
+    "artifact": "local held-back model annotation workbook",
+    "selection_rule": "descending model salience, then original workbook order",
+    "limitation": "The earlier extraction prompt and sampling configuration were not frozen; this stage is reused as a pilot input rather than claimed as a fully reproducible model baseline."
+  }
+}

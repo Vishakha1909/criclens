@@ -4,9 +4,10 @@ CricLens is a Boston University CS 599 Advanced NLP research project on
 information coverage and factual faithfulness in multi-source cricket
 commentary summarization.
 
-Phase 1 provides a reproducible dataset audit. Phase 2A adds source-A delivery
-normalization, Cricsheet-backed factual checks, and annotation/evaluation
-protocols. It does not implement summarization, scraping, or a frontend.
+CricLens includes delivery alignment, local recap generation, and blinded
+coverage and faithfulness scoring. The paired pilot compares single-feed
+and two-feed direct recaps with a three-fact method. The two-match extension
+compares direct generation, salience selection, MMR, and evidence-aware MMR.
 
 ## Repository layout
 
@@ -39,7 +40,8 @@ The starting dataset is intentionally ignored by Git to avoid silently
 re-publishing third-party commentary. To reproduce the local source snapshot:
 
 ```powershell
-git clone --depth 1 https://github.com/AmitBhowmick01/Cricket-Ball-By-Ball-Commentary-Datasets.git data/raw/Cricket-Ball-By-Ball-Commentary-Datasets
+git clone https://github.com/AmitBhowmick01/Cricket-Ball-By-Ball-Commentary-Datasets.git data/raw/Cricket-Ball-By-Ball-Commentary-Datasets
+git -C data/raw/Cricket-Ball-By-Ball-Commentary-Datasets checkout --detach b16a6fad38a8d5d3a9e49ec8c857156875cfe081
 git -C data/raw/Cricket-Ball-By-Ball-Commentary-Datasets rev-parse HEAD
 ```
 
@@ -81,6 +83,53 @@ records and creates an annotation-ready CSV under `data/interim/phase2a/`.
 It leaves every source-B field empty until a permitted independent source is
 obtained; the generated report contains counts but no commentary text.
 
+## Reproduce the multi-source experiments
+
+1. **Source A:** Use the Bhowmick dataset and revision documented above.
+2. **Cricsheet:** Obtain the ODI and T20 JSON archives listed by
+   [the fetch script](scripts/fetch_cricsheet.py) from the
+   [Cricsheet downloads page](https://cricsheet.org/downloads/). Use the
+   recorded archive hashes for exact reproduction. Run the Phase 2A
+   commands above and `python scripts/sample_calibration_windows.py` to
+   prepare the alignment and calibration windows.
+3. **Source B:** The two inputs are Cricbuzz's delivery-by-delivery
+   commentary for the [2025 Champions Trophy final](https://www.cricbuzz.com/live-cricket-scores/112469/ind-vs-nz-final-icc-champions-trophy-2025)
+   (Cricsheet `1466428`) and the
+   [2024 T20 World Cup final](https://www.cricbuzz.com/live-cricket-scores/87878/south-africa-vs-india-29-jun-2024)
+   (Cricsheet `1415755`). The study used manually collected commentary.
+   With authorized copies, convert one innings at a time with
+   `python scripts/prepare_cricbuzz_paste.py --help`. Save a provenance JSON
+   for each match with `source_url`, `cricsheet_match_id` and an `innings`
+   list. Each innings entry must contain `derived_csv`, the CSV's filename
+   relative to that provenance file. See [the import format](docs/source_b_import.md).
+
+Keep Source B, source excerpts, raw annotations, and generated recaps local.
+The published match pages can help locate the inputs. Exact result
+reproduction uses the original source snapshots and human rating files.
+Regenerating recaps alone does not reproduce human judgments.
+
+With those inputs in place, from the repository root run:
+
+```powershell
+# The original four-over summary pilot uses the Champions Trophy provenance.
+python -m scripts.build_cricbuzz_pairs
+python -m scripts.generate_paired_summaries
+
+# The fresh extension uses both matches.
+python -m scripts.build_cricbuzz_pairs --provenance data/interim/cricbuzz/provenance.json --provenance data/interim/cricbuzz/t20_final/provenance.json --output data/interim/cricbuzz/two_match
+python -m scripts.run_claim_selection
+python -m scripts.score_claim_selection path/to/filled_two_match_annotations.md --check
+python -m scripts.score_claim_selection path/to/filled_two_match_annotations.md
+python -m scripts.score_claim_selection path/to/filled_two_match_annotations.md --filled path/to/filled_recap_packet.md
+```
+
+Generation requires local Ollama with `qwen3:4b-instruct` installed. The run
+records model digest, prompt settings, and input hashes. Use the original
+pilot annotation and rating files with
+`python -m scripts.analyze_paired_annotations --help` and
+`python -m scripts.score_paired_summaries --help`. Original human labels
+and commentary-bearing inputs are needed to reproduce reported counts.
+
 ## Research safeguards
 
 - Keep `data/raw/` immutable. Derivatives belong in `data/interim/` or
@@ -120,4 +169,57 @@ python scripts/evaluate_labels.py annotator_01.csv annotator_02.csv `
 
 The calibration sample is Source A only and must not be treated as a final
 multi-source or held-out evaluation set.
+
+## Run the Source-A fallback experiment
+
+The separate Source-A experiment compares a direct summary
+with a three-information-unit summary on the eight annotated Source-A windows.
+The exact protocol and prompts are frozen in
+`docs/source_a_fallback_experiment.md`. Packet generation requires the
+original local summaries file
+`config/source_a_fallback_summaries_v1.json` and the held-back model workbook.
+The raw summaries, recaps, and annotation workbooks stay local.
+
+```powershell
+python scripts/prepare_fallback_experiment.py
+node scripts/build_fallback_workbooks.mjs
+python scripts/analyze_model_errors.py
+python scripts/audit_summary_facts.py
+```
+
+After two annotators independently complete the generated workbooks, calculate
+the blinded results with:
+
+```powershell
+python scripts/analyze_fallback_experiment.py `
+  outputs\2026-12-03_source_a_fallback\criclens_fallback_annotator_01.xlsx `
+  outputs\2026-12-03_source_a_fallback\criclens_fallback_annotator_02.xlsx `
+  --key outputs\2026-12-03_source_a_fallback\system_key.json
+```
+
+Do not inspect `system_key.json` until both workbooks are complete. The script
+reports direct-versus-unit results only after the blind labels are decoded.
+It also reports partial-credit metrics, macro-window system differences,
+seeded bootstrap confidence intervals, sign-test p-values, leave-one-window-out
+sensitivity, and Cohen's kappa.
+
+## Build the scorecard-only baseline
+
+Build the structured-only comparison for the same eight development overs
+with `python scripts/build_scorecard_baseline.py`. The generated recaps and
+evidence card are under `data/interim/scorecard_baseline/`. See the matched
+source comparisons in [the experiment plan](docs/experiment_plan.md).
+
+## Validate additional Source B material
+
+Copy observed records into the header format documented in
+`docs/source_b_import.md`, then run:
+
+```powershell
+python scripts/validate_source_b.py path\to\source_b.csv
+```
+
+The validator never scrapes or rewrites raw commentary. It checks whether the
+file is structurally ready for match/innings/over alignment and writes
+`reports/source_b_intake.json`.
 

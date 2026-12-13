@@ -4,6 +4,7 @@ from criclens.annotation_agreement import (
     AnnotationUnit,
     build_agreement_report,
     build_model_consensus_report,
+    build_model_error_analysis,
     build_selection_pilot,
     build_unmatched_analysis,
 )
@@ -126,3 +127,27 @@ def test_selection_pilot_compares_lead_salience_and_oracle() -> None:
     assert report["selectors"]["lead"]["micro_recall"] == 0.0
     assert report["selectors"]["model_salience"]["micro_recall"] == pytest.approx(0.5)
     assert report["selectors"]["oracle"]["micro_recall"] == pytest.approx(0.5)
+
+
+def test_model_error_analysis_counts_missing_extra_and_confusion() -> None:
+    left = [
+        unit("a:1", evidence="shared", unit_type="player_action", status="not_verifiable", salience="0"),
+        unit("a:2", evidence="human only", unit_type="delivery_outcome", salience="2"),
+    ]
+    right = [
+        unit("b:1", evidence="shared", unit_type="player_action", status="not_verifiable", salience="0"),
+        unit("b:2", evidence="human only", unit_type="delivery_outcome", salience="2"),
+    ]
+    model = [
+        unit("m:1", evidence="shared", unit_type="delivery_outcome", status="verified", salience="1"),
+        unit("m:2", evidence="model only", unit_type="evaluation", status="interpretation", salience="1"),
+    ]
+
+    report = build_model_error_analysis(left, right, model)
+
+    assert report["exact_model_matches"] == 1
+    assert report["missing_human_consensus_units"] == 1
+    assert report["extra_model_units"] == 1
+    assert report["confusions"]["unit_type"]["player_action -> delivery_outcome"] == 1
+    assert report["confusions"]["factual_status"]["not_verifiable -> verified"] == 1
+    assert report["confusions"]["salience"]["0 -> 1"] == 1

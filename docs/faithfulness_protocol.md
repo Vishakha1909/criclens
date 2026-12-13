@@ -1,6 +1,36 @@
 # Source-grounded faithfulness protocol
 
-Status: preregistration draft. No summaries or evaluation results exist yet.
+The original protocol below describes the planned full evaluation. The
+Source-A pilot amendment records the completed human scoring and the
+local judge comparison.
+
+## Source-A pilot amendment
+
+The pilot uses 66 presegmented claims from 16 blinded summaries across
+eight calibration overs. One human rated each claim as supported, partial,
+unsupported, or contradicted. The automatic judge uses the same claim IDs
+and four labels. It sees the Source-A commentary alone for this comparison.
+Cricsheet checks are reported separately because access to a scorecard
+would change what the judge is assessing.
+
+Run the judge locally with the installed Ollama model `qwen3:4b-instruct`.
+Start Ollama with cloud inference disabled and use the two commands in
+order. The prediction step receives no human labels or system key. It
+saves a prompt, model digest, seed, decoding settings, claim IDs, and
+labels in the local experiment output. This compact pilot collects label
+predictions. The planned full protocol below also collects evidence spans
+and explanations.
+
+```powershell
+python scripts/run_fallback_judge.py predict
+python scripts/run_fallback_judge.py score --workbook path/to/criclens_fallback_annotator_01_filled.xlsx
+```
+
+Use exact label agreement, Cohen's kappa, per-label precision and recall,
+macro-F1 over labels observed in either set, and a majority-label
+baseline. Read the confusion matrix with its human label counts. The
+human ratings provide a single-annotator pilot reference. No claim can
+establish performance on a label absent from the human ratings.
 
 ## Definition
 
