@@ -121,6 +121,7 @@ python -m scripts.run_claim_selection
 python -m scripts.score_claim_selection path/to/filled_two_match_annotations.md --check
 python -m scripts.score_claim_selection path/to/filled_two_match_annotations.md
 python -m scripts.score_claim_selection path/to/filled_two_match_annotations.md --filled path/to/filled_recap_packet.md
+python -m scripts.analyze_claim_selection
 ```
 
 Generation requires local Ollama with `qwen3:4b-instruct` installed. The run
