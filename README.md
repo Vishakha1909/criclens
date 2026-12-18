@@ -9,6 +9,10 @@ coverage and faithfulness scoring. The paired pilot compares single-feed
 and two-feed direct recaps with a three-fact method. The two-match extension
 compares direct generation, salience selection, MMR, and evidence-aware MMR.
 
+## Project article
+
+[What Gets Lost When AI Summarizes Cricket?](https://medium.com/@vishakhakumaresan2001/what-gets-lost-when-ai-summarizes-cricket-d3bd79c45957) — a walkthrough of the data pipeline, experiments, and findings.
+
 ## Repository layout
 
 ```text
